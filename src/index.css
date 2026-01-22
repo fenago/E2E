@@ -1,121 +1,296 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Inter", sans-serif !important;
-}
-body {
-  background-color: #1c1c1c; /* Darker background, closer to Supabase style */
-  color: white;
-}
-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 10vh;
-}
-a {
-  text-decoration: none;
-}
-.header-text {
-  display: flex;
-  gap: 0.5em;
-  align-items: center;
-  padding: 0.5em 1em;
-  font-weight: bold;
-  background: none;
-  text-align: center;
-}
-.main-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #2a2a2a; /* Slightly lighter than body, but still dark */
-  padding: 2em 2em;
-  width: 100%;
-  max-width: 500px;
-  border-radius: 4px; /* Slightly rounded corners */
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.2);
-  border-top: 5px;
-  border-width: 10px 0px 0px 0px;
-  border-style: solid;
-  border-color: #3ecf8e; /* Supabase green */
-}
-#github-repo-link {
-  display: flex;
-  gap: 0.5em;
-  margin-top: 0;
-  align-items: center;
-  padding: 0.5em 1em;
-  font-weight: bold;
-  background: none;
-  cursor: pointer;
-  color: #3ecf8e; /* Supabase green */
-}
-#github-repo-link:hover {
-  background-color: rgba(
-    62,
-    207,
-    142,
-    0.1
-  ); /* Supabase green with low opacity */
-}
-input {
-  padding: 1rem;
-  border-radius: 4px;
-  outline: none;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
-  background-color: #3a3a3a; /* Slightly lighter than container background */
-  border: 1px solid #4a4a4a;
-  font-size: 1rem;
-  color: white;
-  margin-top: 7px;
-  width: 300px;
-}
-button,
-a {
-  font-size: 16px;
-  padding: 1em;
-  background: none;
-  cursor: pointer;
-  color: white;
-  background: #229f65; /* Supabase green */
-  border: none;
-  border-radius: 4px;
-  transition: background-color 0.3s;
-  width: 300px;
-  text-align: center;
-  margin-top: 1em;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  font-weight: bold;
-  border: 1px solid #33b379; /* Supabase green */
+/* ========================================
+   AMICUS AI - Brand Identity Styles
+   ======================================== */
+
+/* Tailwind CSS Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   BASE LAYER - Global Defaults
+   ======================================== */
+@layer base {
+  /* Root variables for custom properties */
+  :root {
+    --font-heading: 'DM Serif Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Brand gradient */
+    --gradient-brand: linear-gradient(to right, #0a192f, #004d40, #00796b, #00a99d);
+
+    /* Brand colors as CSS vars for flexibility */
+    --color-deep-navy: #0a192f;
+    --color-dark-teal: #004d40;
+    --color-teal: #00796b;
+    --color-sea-green: #009384;
+    --color-bright-teal: #00a99d;
+  }
+
+  /* Default HTML styling */
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Heading defaults - use DM Serif Display */
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  /* Focus visible for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-a {
-  border: none;
+/* ========================================
+   COMPONENTS LAYER - Reusable Components
+   ======================================== */
+@layer components {
+  /* === TYPOGRAPHY COMPONENTS === */
+
+  /* Display - Large hero text */
+  .text-display {
+    font-size: 4rem;
+    line-height: 1.1;
+    font-family: var(--font-heading);
+  }
+
+  /* Headings */
+  .heading-1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    font-family: var(--font-heading);
+  }
+
+  .heading-2 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-family: var(--font-heading);
+  }
+
+  .heading-3 {
+    font-size: 2rem;
+    line-height: 1.3;
+    font-family: var(--font-heading);
+  }
+
+  .heading-4 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  .heading-5 {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  .heading-6 {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  /* Body text variants */
+  .body-lg {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-family: var(--font-body);
+  }
+
+  .body {
+    font-size: 1rem;
+    line-height: 1.6;
+    font-family: var(--font-body);
+  }
+
+  .body-sm {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-family: var(--font-body);
+  }
+
+  .body-xs {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-family: var(--font-body);
+  }
+
+  .caption {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    font-family: var(--font-body);
+    color: #6c757d;
+  }
+
+  /* === GRADIENT UTILITIES === */
+
+  /* Brand gradient background */
+  .bg-brand-gradient {
+    background: var(--gradient-brand);
+  }
+
+  /* Gradient text effect */
+  .text-brand-gradient {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* === CARD VARIANTS === */
+
+  .card-elevated {
+    @apply bg-base-100 rounded-lg;
+    box-shadow: 0 8px 24px rgba(10, 25, 47, 0.16);
+  }
+
+  .card-bordered {
+    @apply bg-base-100 rounded-lg border border-base-300;
+  }
+
+  .card-gradient-border {
+    @apply bg-base-100 rounded-lg relative;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--b1, #fff), var(--b1, #fff)) padding-box,
+      var(--gradient-brand) border-box;
+  }
+
+  /* === BUTTON ENHANCEMENTS === */
+
+  /* Primary button with brand styling */
+  .btn-brand {
+    background-color: var(--color-bright-teal);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-brand:hover {
+    background-color: var(--color-sea-green);
+  }
+
+  /* Ghost button with teal hover */
+  .btn-ghost-teal {
+    background-color: transparent;
+    color: var(--color-teal);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-ghost-teal:hover {
+    background-color: rgba(0, 121, 107, 0.1);
+  }
+
+  /* Outline button */
+  .btn-outline-teal {
+    background-color: transparent;
+    color: var(--color-teal);
+    border: 2px solid var(--color-teal);
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-teal:hover {
+    background-color: var(--color-teal);
+    color: white;
+  }
+
+  /* === FORM ENHANCEMENTS === */
+
+  /* Custom focus ring for inputs */
+  .input-focus-teal:focus {
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.3);
+  }
+
+  /* Error state for inputs */
+  .input-error {
+    border-color: #dc3545;
+  }
+
+  .input-error:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.3);
+  }
+
+  /* === SECTION LAYOUTS === */
+
+  /* Standard section padding */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Container with max-width */
+  .container-content {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Narrow container for text-heavy sections */
+  .container-narrow {
+    @apply max-w-3xl mx-auto px-4 sm:px-6;
+  }
 }
-button:hover,
-a:hover {
-  background: #2ebd80; /* Slightly darker Supabase green for hover */
-}
-.home-link {
-  margin-bottom: 1em;
-}
-.auth-link {
-  background: transparent;
-  color: #3ecf8e; /* Supabase green */
-}
-.auth-link:hover {
-  background: transparent;
-  text-decoration: underline;
-}
-#divider {
-  width: 70%;
-  height: 2px;
-  background-color: #3ecf8e; /* Supabase green */
-  margin: 1em 0;
-  border-radius: 100%;
+
+/* ========================================
+   UTILITIES LAYER - Custom Utilities
+   ======================================== */
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text balance for better typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation delays */
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
 }
